@@ -1,0 +1,1 @@
+# Trivy exceptions for the POC — each has a reason and an expiry; production removes them.

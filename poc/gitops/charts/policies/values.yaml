@@ -1,0 +1,5 @@
+cloud:
+  registry: 123456789012.dkr.ecr.us-east-1.amazonaws.com
+  githubOrg: Cloud-Deployment-Resources-asimshahibm
+# Audit first, switch to Enforce once the first signed image is running.
+failureAction: Enforce

@@ -1196,6 +1196,131 @@
      "kind": "self"
     }
    ]
+  },
+  {
+   "kind": "layers",
+   "name": "poc-architecture",
+   "title": "POC — AWS Developer Platform (deployment-ready)",
+   "subtitle": "Terraform builds the foundation · Argo CD installs the platform from Git · signed images only · secrets from AWS Secrets Manager",
+   "bands": [
+    {
+     "title": "Delivery path (GitHub)",
+     "color": "#2563eb",
+     "bg": "#eff6ff",
+     "chain": [
+      {
+       "icon": "si-github.svg",
+       "label": "PR to sample-app\nrulesets"
+      },
+      {
+       "icon": "lu-search-code.svg",
+       "label": "Gates\ngitleaks · bandit · pip-audit"
+      },
+      {
+       "icon": "si-trivy.svg",
+       "label": "Scan before push\nTrivy"
+      },
+      {
+       "icon": "lu-file-signature.svg",
+       "label": "SBOM + sign\nSyft · cosign"
+      },
+      {
+       "icon": "aws-ec2-container-registry.png",
+       "label": "Amazon ECR\nby digest"
+      },
+      {
+       "icon": "lu-git-pull-request.svg",
+       "label": "GitOps PR\ndigest bump"
+      },
+      {
+       "icon": "argocd.png",
+       "label": "Argo CD\nsync"
+      },
+      {
+       "icon": "kyverno.png",
+       "label": "Kyverno\nverify signature"
+      }
+     ]
+    },
+    {
+     "title": "Terraform",
+     "note": "network · cluster · registry · identities · bootstrap",
+     "color": "#7c3aed",
+     "bg": "#faf5ff",
+     "cols": 6,
+     "cards": [
+      {
+       "icon": "aws-vpc.png",
+       "title": "VPC",
+       "detail": "3 AZs · single NAT · flow logs"
+      },
+      {
+       "icon": "aws-elastic-kubernetes-service.png",
+       "title": "EKS Auto Mode",
+       "detail": "managed compute · NLB · pod identity"
+      },
+      {
+       "icon": "aws-ec2-container-registry.png",
+       "title": "ECR",
+       "detail": "immutable · scanned"
+      },
+      {
+       "icon": "si-githubactions.svg",
+       "title": "GitHub OIDC",
+       "detail": "env poc only · no keys"
+      },
+      {
+       "icon": "aws-secrets-manager.png",
+       "title": "AWS Secrets Manager",
+       "detail": "ESO via EKS Pod Identity"
+      },
+      {
+       "icon": "argocd.png",
+       "title": "Argo CD + root app",
+       "detail": "cloud facts → GitOps"
+      }
+     ]
+    },
+    {
+     "title": "Platform (Argo CD app-of-apps)",
+     "color": "#0f766e",
+     "bg": "#f0fdfa",
+     "cols": 6,
+     "cards": [
+      {
+       "icon": "lu-network.svg",
+       "title": "Envoy Gateway",
+       "detail": "Gateway API · cloud LB"
+      },
+      {
+       "icon": "kyverno.png",
+       "title": "Kyverno",
+       "detail": "PSS · registry · signatures",
+       "kind": "guard"
+      },
+      {
+       "icon": "external-secrets.png",
+       "title": "External Secrets",
+       "detail": "ClusterSecretStore"
+      },
+      {
+       "icon": "si-prometheus.svg",
+       "title": "Prometheus + Grafana",
+       "detail": "kube-prometheus-stack"
+      },
+      {
+       "icon": "users.png",
+       "title": "Tenants",
+       "detail": "ns · quota · RBAC · netpol"
+      },
+      {
+       "icon": "si-docker.svg",
+       "title": "sample-api",
+       "detail": "hardened · HTTPRoute"
+      }
+     ]
+    }
+   ]
   }
  ]
 }
