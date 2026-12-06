@@ -1,6 +1,12 @@
-# Cloud DevOps & Platform Engineering Series: Design and Implementation of Enterprise "Developer Platform" and "Self-Service Portal" on AWS and Azure Platforms
+# Cloud DevOps & Platform Engineering Series:
+=============================================
 
-## Part 1 of 4 — Enterprise Developer Platform on AWS: design, production runbooks and a deployment-ready POC
+Design and Implementation of Enterprise "Developer Platform" and "Self-Service Portal" on AWS and Azure Platforms
+
+## Part 1 of 4 — Enterprise Developer Platform on AWS:
+=====================================================
+
+Design, production runbooks and a deployment-ready POC
 
 **An enterprise Internal Developer Platform (IDP) on Amazon Web Services, designed for production at Fortune 500 scale.**
 
