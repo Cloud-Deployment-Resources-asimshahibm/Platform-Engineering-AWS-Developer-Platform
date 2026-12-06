@@ -5,6 +5,12 @@ data "aws_availability_zones" "available" {
     name   = "opt-in-status"
     values = ["opt-in-not-required"]
   }
+
+  # Pin zone identity (Checkov CKV_AWS_394): the subnet layout never changes when AWS adds a zone.
+  filter {
+    name   = "zone-name"
+    values = formatlist("%s%s", var.region, ["a", "b", "c"])
+  }
 }
 
 data "aws_caller_identity" "current" {}
