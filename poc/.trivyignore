@@ -1,1 +1,6 @@
 # Trivy exceptions for the POC — each has a reason and an expiry; production removes them.
+
+# AWS-0104: EKS node security group (terraform-aws-modules/eks "egress_all") allows outbound 0.0.0.0/0.
+# Nodes pull images and reach AWS APIs through the NAT gateway. Production replaces this with VPC
+# endpoints (ECR, S3, STS, Secrets Manager) plus an egress firewall — see docs/01-HIGH-LEVEL-DESIGN.md.
+AWS-0104 exp:2027-06-30
